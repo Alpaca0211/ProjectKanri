@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <UserSecretsId>aspnet-WebApplication1-e9d60232-c0e9-40d3-b869-64e9c23bf64d</UserSecretsId>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Update="app.db" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="8.0.7"/>
+        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.7"/>
+        <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.7"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.7"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.7"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Remove="Data\Migrations\00000000000000_CreateIdentitySchema.cs" />
+        <Compile Remove="Data\Migrations\00000000000000_CreateIdentitySchema.Designer.cs" />
+        <Compile Remove="Data\Migrations\20251006000000_ExtendDomain.cs" />
+        <Compile Remove="Data\Migrations\20251006144526_ExtendDomain2.cs" />
+        <Compile Remove="Data\Migrations\20251006144526_ExtendDomain2.Designer.cs" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Remove="Areas\Identity\Pages\Account\Login.cshtml.cs" />
+        <Content Remove="Areas\Identity\Pages\Account\Login.cshtml" />
+        <None Remove="Areas\Identity\Pages\Account\Login.cshtml" />
+    </ItemGroup>
+
+</Project>

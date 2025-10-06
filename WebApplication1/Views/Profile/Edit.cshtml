@@ -1,0 +1,12 @@
+﻿@model WebApplication1.Models.ViewModels.ProfileEditViewModel
+<h2>プロフィール編集</h2>
+<form asp-action="Edit" method="post">
+    <div class="mb-3"><label>表示名</label><input asp-for="DisplayName" class="form-control" /></div>
+    <div class="mb-3"><label>役職</label><input asp-for="Position" class="form-control" /></div>
+    <div class="mb-3"><label>Email</label><input asp-for="Email" class="form-control" /></div>
+    <div class="mb-3 form-check">
+        <input asp-for="EmailNotificationEnabled" class="form-check-input" />
+        <label class="form-check-label" asp-for="EmailNotificationEnabled">メール通知を受け取る</label>
+    </div>
+    <button class="btn btn-primary" type="submit">保存</button>
+</form>

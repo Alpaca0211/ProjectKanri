@@ -1,0 +1,10 @@
+﻿@model IEnumerable<WebApplication1.Models.Notification>
+<h2>通知</h2>
+<ul class="list-group">
+@foreach(var n in Model){
+<li class="list-group-item @(n.IsRead?"":"fw-bold")">@n.Message <small class="text-muted">@n.CreatedAt.ToLocalTime()</small>
+@if(!n.IsRead){<form asp-action="MarkRead" method="post" class="d-inline"><input type="hidden" name="id" value="@n.NotificationId"/><button class="btn btn-sm btn-link">既読</button></form>}
+</li>
+}
+</ul>
+

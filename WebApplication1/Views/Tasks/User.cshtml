@@ -1,0 +1,16 @@
+﻿@model IEnumerable<WebApplication1.Models.TaskItem>
+@{
+ var u = ViewBag.TargetUser as WebApplication1.Models.ApplicationUser;
+}
+<h2>@u?.Email のタスク</h2>
+<table class="table table-striped">
+<thead><tr><th>タイトル</th><th>プロジェクト</th><th>状態</th><th>優先度</th><th>期限</th><th></th></tr></thead>
+<tbody>
+@foreach(var t in Model){
+<tr>
+<td>@t.Title</td><td>@t.Project?.Title</td><td>@t.Status</td><td>@t.Priority</td><td>@t.DueDate?.ToShortDateString()</td><td><a asp-action="Details" asp-route-id="@t.TaskId">開く</a></td>
+</tr>
+}
+</tbody>
+</table>
+

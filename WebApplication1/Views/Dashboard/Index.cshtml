@@ -1,0 +1,19 @@
+﻿@model IEnumerable<dynamic>
+<h2>ダッシュボード</h2>
+<table class="table table-striped">
+<thead><tr><th>プロジェクト</th><th>タスク数</th><th>完了</th><th>進捗(%)</th></tr></thead>
+<tbody>
+@foreach(var p in Model){
+<tr><td><a asp-controller="Projects" asp-action="Details" asp-route-id="@p.ProjectId">@p.Title</a></td><td>@p.Total</td><td>@p.Done</td><td>@string.Format("{0:F1}",p.Progress)</td></tr>
+}
+</tbody>
+</table>
+<canvas id="progressChart" height="120"></canvas>
+@section Scripts {
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Select(p=> (string)p.Title)));
+const data = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Select(p=> (double)p.Progress)));
+new Chart(document.getElementById('progressChart'), {type:'bar', data:{ labels:labels, datasets:[{label:'進捗(%)', data:data, backgroundColor:'#0d6efd'}]}, options:{scales:{y:{beginAtZero:true, max:100}}}});
+</script>
+}

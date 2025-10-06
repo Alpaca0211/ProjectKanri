@@ -1,0 +1,13 @@
+﻿@model WebApplication1.Models.ViewModels.TaskEditViewModel
+<h2>タスク編集</h2>
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="TaskId" />
+    <input type="hidden" asp-for="ProjectId" />
+    <div class="mb-3"><label>タイトル</label><input asp-for="Title" class="form-control"/></div>
+    <div class="mb-3"><label>説明</label><textarea asp-for="Description" class="form-control"></textarea></div>
+    <div class="mb-3"><label>状態</label><select asp-for="Status" class="form-select"><option>未着手</option><option>進行中</option><option>完了</option></select></div>
+    <div class="mb-3"><label>優先度</label><select asp-for="Priority" class="form-select"><option>高</option><option>中</option><option>低</option></select></div>
+    <div class="mb-3"><label>期限</label><input asp-for="DueDate" type="date" class="form-control"/></div>
+    <div class="mb-3"><label>担当者</label><select asp-for="AssignedUserId" class="form-select" asp-items="ViewBag.Users"><option value="">(未割当)</option></select></div>
+    <button class="btn btn-primary" type="submit">更新</button>
+</form>

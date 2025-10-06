@@ -1,0 +1,13 @@
+﻿**/bin/
+**/obj/
+**/.vs/
+**/.idea/
+.git
+.gitignore
+app.db
+*.user
+*.swp
+node_modules
+Dockerfile
+.dockerignore
+

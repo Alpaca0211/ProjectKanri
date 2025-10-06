@@ -1,0 +1,19 @@
+﻿@model IEnumerable<WebApplication1.Models.Project>
+@{
+    ViewData["Title"] = "プロジェクト一覧";
+}
+<h2>プロジェクト一覧</h2>
+<p><a class="btn btn-primary" asp-action="Create">新規作成</a></p>
+<table class="table table-striped">
+<thead><tr><th>名称</th><th>期間</th><th></th></tr></thead>
+<tbody>
+@foreach(var p in Model){
+<tr>
+<td>@Html.DisplayFor(m=>p.Title)</td>
+<td>@(p.StartDate?.ToShortDateString()) - @(p.EndDate?.ToShortDateString())</td>
+<td><a asp-action="Details" asp-route-id="@p.ProjectId">詳細</a></td>
+</tr>
+}
+</tbody>
+</table>
+

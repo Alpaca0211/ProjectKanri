@@ -1,0 +1,25 @@
+﻿@model WebApplication1.Models.ViewModels.ProjectDetailViewModel
+@{
+    ViewData["Title"] = Model.Project.Title;
+}
+<h2>@Model.Project.Title</h2>
+<p>@Model.Project.Description</p>
+<p>進捗: @Model.CompletionRate.ToString("F1")%</p>
+<p><a class="btn btn-secondary" asp-action="Edit" asp-route-id="@Model.Project.ProjectId">編集</a>
+<form asp-action="Delete" method="post" class="d-inline"> <input type="hidden" name="id" value="@Model.Project.ProjectId" /><button class="btn btn-danger" onclick="return confirm('削除しますか?')">削除</button></form></p>
+<h3>タスク</h3>
+<p><a class="btn btn-primary" asp-controller="Tasks" asp-action="Create" asp-route-projectId="@Model.Project.ProjectId">タスク追加</a></p>
+<table class="table table-bordered">
+<thead><tr><th>タイトル</th><th>状態</th><th>優先度</th><th>期限</th><th></th></tr></thead>
+<tbody>
+@foreach(var t in Model.Tasks){
+<tr>
+<td>@t.Title</td>
+<td>@t.Status</td>
+<td>@t.Priority</td>
+<td>@t.DueDate?.ToShortDateString()</td>
+<td><a asp-controller="Tasks" asp-action="Details" asp-route-id="@t.TaskId">開く</a></td>
+</tr>}
+</tbody>
+</table>
+

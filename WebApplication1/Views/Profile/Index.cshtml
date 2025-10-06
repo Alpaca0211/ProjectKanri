@@ -1,0 +1,15 @@
+﻿@model WebApplication1.Models.ViewModels.ProfileViewModel
+<h2>プロフィール</h2>
+<p>表示名: @Model.User.DisplayName</p>
+<p>役職: @Model.User.Position</p>
+<p>Email: @Model.User.Email</p>
+<p><a class="btn btn-secondary" asp-action="Edit">編集</a></p>
+<h3>所有プロジェクト</h3>
+<ul>
+@foreach(var p in Model.OwnedProjects){<li><a asp-controller="Projects" asp-action="Details" asp-route-id="@p.ProjectId">@p.Title</a></li>}
+</ul>
+<h3>最近の担当タスク (20件)</h3>
+<ul>
+@foreach(var t in Model.RecentTasks){<li><a asp-controller="Tasks" asp-action="Details" asp-route-id="@t.TaskId">@t.Title</a> (@t.Status)</li>}
+</ul>
+

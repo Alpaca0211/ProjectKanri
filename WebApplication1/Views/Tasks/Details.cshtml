@@ -1,0 +1,36 @@
+﻿@model WebApplication1.Models.TaskItem
+@{
+    ViewData["Title"] = Model.Title;
+}
+@if(TempData["UploadError"]!=null){<div class="alert alert-danger">@TempData["UploadError"]</div>}
+<h2>@Model.Title</h2>
+<p>@Model.Description</p>
+<p>状態: @Model.Status | 優先度: @Model.Priority | 期限: @Model.DueDate?.ToShortDateString()</p>
+<form asp-action="ChangeStatus" method="post" class="mb-2">
+    <input type="hidden" name="id" value="@Model.TaskId" />
+    <select name="status" class="form-select d-inline w-auto">
+        <option value="未着手" selected="@(Model.Status=="未着手"?"selected":null)">未着手</option>
+        <option value="進行中" selected="@(Model.Status=="進行中"?"selected":null)">進行中</option>
+        <option value="完了" selected="@(Model.Status=="完了"?"selected":null)">完了</option>
+    </select>
+    <button class="btn btn-sm btn-secondary" type="submit">更新</button>
+</form>
+<p><a class="btn btn-secondary" asp-action="Edit" asp-route-id="@Model.TaskId">編集</a></p>
+<h3>コメント</h3>
+<ul class="list-group mb-3">
+@foreach(var c in Model.Comments.OrderByDescending(c=>c.CreatedAt)){
+<li class="list-group-item"><strong>@c.User?.DisplayName ?? c.UserId</strong> (@c.CreatedAt.ToLocalTime()):<br/>@c.Content</li>
+}
+</ul>
+<form asp-action="AddComment" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="taskId" value="@Model.TaskId" />
+    <div class="mb-2"><textarea name="content" class="form-control" required></textarea></div>
+    <div class="mb-2"><input type="file" name="file" /></div>
+    <button class="btn btn-primary" type="submit">コメント追加</button>
+</form>
+<h3>添付</h3>
+<ul>
+@foreach(var a in Model.Attachments){
+    <li><a href="/@a.StoredPath" target="_blank">@a.FileName</a> (@(a.FileSize/1024) KB)</li>
+}
+</ul>
